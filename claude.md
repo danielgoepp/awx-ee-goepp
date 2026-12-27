@@ -4,20 +4,6 @@
 
 This project is for building a custom Ansible Execution Environment (EE) for AWX/Ansible Automation Platform. The execution environment is a containerized runtime that includes all dependencies needed to run Ansible automation.
 
-## Development Environment Setup
-
-- Python virtual environment located at `.venv/`
-- ansible-builder 3.1.0 installed
-- VSCode configured to use .venv as default interpreter
-- Terminal auto-activation enabled for the virtual environment
-
-## Git Repository
-
-- Repository initialized with `main` as default branch
-- `.claude/` directory excluded from version control
-- Build artifacts (`context/`) gitignored
-- Virtual environments and IDE files gitignored
-
 ## Key Components
 
 ### execution-environment.yml
@@ -54,10 +40,6 @@ ansible-builder create
 ansible-builder build --container-runtime podman --tag awx-ee-goepp:latest
 ```
 
-## Notes
+## Publishing
 
-- The EE is based on CentOS Stream 9 with Python 3.11
-- All dependencies are defined inline in execution-environment.yml
-- Build artifacts are stored in the `context/` directory (gitignored)
-- The final image can be pushed to a container registry for use in AWX
-- Git repository initialized with proper gitignore configuration
+CI (`.github/workflows/docker-image.yml`) builds with ansible-builder 3.1.0 on every push and PR to `main`. Pushes to `main` publish `ghcr.io/danielgoepp/awx-ee-goepp`, tagged `:latest` and with the short git SHA.
